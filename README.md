@@ -28,12 +28,11 @@ Yastrub is a lightweight Manifest V3 browser extension that lets you search acro
 
 ## Installation
 
-1. On the GitHub repository page, go to **Releases** and download **Source code (zip)** (or click **<> Code** → **Download ZIP** if no release is published yet).
+1. On the GitHub repository page, go to **Releases** and download **Source code (zip)**
 2. Extract (unzip) the downloaded `.zip` file. Open the extracted folder until you see `manifest.json` directly inside it.
-3. Make sure an `icon.png` file is in that same folder (`manifest.json` expects `icon.png` in the root extension folder).
-4. Open your browser's extensions page (for example, `chrome://extensions` or `brave://extensions`) and turn on **Developer mode**.
-5. Click **Load unpacked** and select the folder that contains `manifest.json`.
-6. Press `Alt+S` to open the Yastrub popup.
+3. Open your browser's extensions page (for example, `chrome://extensions` or `brave://extensions`) and turn on **Developer mode**.
+4. Click **Load unpacked** and select the folder that contains `manifest.json`.
+5. Press `Alt+S` to open the Yastrub popup.
 
 > **Tip:** To change the `Alt+S` shortcut, edit `commands._execute_action.suggested_key.default` in `manifest.json` to your preferred key combination, save the file, and click the reload icon on **Yastrub** in your browser's extensions page.
 >

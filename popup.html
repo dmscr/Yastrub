@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yastrub</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="yastrub">
+    <header class="header">
+      <h1>Yastrub</h1>
+      <label class="engine-wrap">
+        <span class="sr-only">Search engine</span>
+        <select id="engineSelect" aria-label="Search engine"></select>
+      </label>
+    </header>
+
+    <form id="searchForm" autocomplete="off">
+      <input
+        id="queryInput"
+        type="text"
+        placeholder="Search..."
+        spellcheck="false"
+        autofocus
+        aria-label="Search query"
+      >
+      <button type="submit" aria-label="Search">&#8629;</button>
+    </form>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

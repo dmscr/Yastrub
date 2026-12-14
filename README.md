@@ -37,6 +37,7 @@ Because this is a local Manifest V3 extension, you can load it directly into Chr
 5. Pin **Yastrub** to your toolbar if desired, or press `Alt+S` to open the popup[cite: 1].
 
 > **Tip:** To change the `Alt+S` shortcut, edit `commands._execute_action.suggested_key.default` in `manifest.json` to your preferred key combination, save the file, and click the reload button for **Yastrub** on your browser's extensions page[cite: 1].
+> 
 > <img width="214" height="118" alt="image" src="https://github.com/user-attachments/assets/1822ef3d-abe6-4106-a0d3-dcdd2c82d7f9" />
 
 

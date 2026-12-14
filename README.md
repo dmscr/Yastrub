@@ -9,36 +9,35 @@
 ![Size](https://img.shields.io/badge/Size-Tiny-lightgrey)
 
 
-A lightweight Manifest V3 browser extension that lets you search across **Google**, **DuckDuckGo**, **Brave**, or **Bing** from a clean, keyboard-friendly popup search bar[cite: 1, 2, 3, 4].
+A lightweight Manifest V3 browser extension that lets you search across **Google**, **DuckDuckGo**, **Brave**, or **Bing** from a clean, keyboard-friendly popup search bar.
 
 ---
 
 ## Features
 
-* **Multi-Engine Switching**: Quickly switch between **Google**, **DuckDuckGo**, **Brave**, and **Bing** directly inside the popup, with dynamic input placeholder updates (`Search <Engine>...`)[cite: 2, 4].
-* **Persistent Engine Selection**: Automatically saves your chosen search engine under `yastrub.selectedEngine` using `chrome.storage.local` (with a `localStorage` fallback when opened outside an extension context)[cite: 2].
+* **Multi-Engine Switching**: Quickly switch between **Google**, **DuckDuckGo**, **Brave**, and **Bing** directly inside the popup, with dynamic input placeholder updates (`Search <Engine>...`).
+* **Persistent Engine Selection**: Automatically saves your chosen search engine under `yastrub.selectedEngine` using `chrome.storage.local` (with a `localStorage` fallback when opened outside an extension context).
 * **Keyboard-First Workflow**:
-  * **Default Shortcut**: Press `Alt+S` to open the Yastrub popup (`_execute_action`)[cite: 1].
-  * **Instant Focus & Submit**: Automatically focuses the query input when opened or when changing engines, and submits cleanly on `Enter` or button click (`↵`)[cite: 2, 4].
-* **New-Tab Search Results**: Opens encoded search queries in a new browser tab via `chrome.tabs.create` (falling back to `window.open` with `noopener,noreferrer` outside extension tabs)[cite: 2].
-* **Dark Monospace UI & Accessibility**: Styled at a compact `340px` width using a dark monospace theme with focus states, `aria-label` attributes, and screen-reader-only labels[cite: 3, 4].
-* **Minimal Permissions**: Requests only the `storage` permission to remember your preferred search engine[cite: 1, 2].
+  * **Default Shortcut**: Press `Alt+S` to open the Yastrub popup (`_execute_action`).
+  * **Instant Focus & Submit**: Automatically focuses the query input when opened or when changing engines, and submits cleanly on `Enter` or button click (`↵`).
+* **New-Tab Search Results**: Opens encoded search queries in a new browser tab via `chrome.tabs.create` (falling back to `window.open` with `noopener,noreferrer` outside extension tabs).
+* **Dark Monospace UI & Accessibility**: Styled at a compact `340px` width using a dark monospace theme with focus states, `aria-label` attributes, and screen-reader-only labels.
+* **Minimal Permissions**: Requests only the `storage` permission to remember your preferred search engine.
 
 ---
 
-## Installation (Unpacked / Developer Mode)
+## Installation
 
-Because this is a local Manifest V3 extension, you can load it directly into Chromium-based browsers (such as Google Chrome, Brave, or Microsoft Edge)[cite: 1]:
+1. On the GitHub repository page, go to **Releases** and download **Source code (zip)** (or click **<> Code** → **Download ZIP** if no release is published yet).
+2. Extract (unzip) the downloaded `.zip` file. Open the extracted folder until you see `manifest.json` directly inside it.
+3. Make sure an `icon.png` file is in that same folder (`manifest.json` expects `icon.png` in the root extension folder).
+4. Open your browser's extensions page (for example, `chrome://extensions` or `brave://extensions`) and turn on **Developer mode**.
+5. Click **Load unpacked** and select the folder that contains `manifest.json`.
+6. Press `Alt+S` to open the Yastrub popup.
 
-1. Clone or download this repository to a local folder on your machine (make sure an `icon.png` file is present in the root directory, as referenced by `manifest.json`)[cite: 1].
-2. Open your browser's extensions page (for example, `chrome://extensions` or `brave://extensions`).
-3. Enable **Developer mode**.
-4. Click **Load unpacked** and select the project folder containing `manifest.json`[cite: 1].
-5. Pin **Yastrub** to your toolbar if desired, or press `Alt+S` to open the popup[cite: 1].
-
-> **Tip:** To change the `Alt+S` shortcut, edit `commands._execute_action.suggested_key.default` in `manifest.json` to your preferred key combination, save the file, and click the reload button for **Yastrub** on your browser's extensions page[cite: 1].
-> 
-> <img width="214" height="118" alt="image" src="https://github.com/user-attachments/assets/1822ef3d-abe6-4106-a0d3-dcdd2c82d7f9" />
+> **Tip:** To change the `Alt+S` shortcut, edit `commands._execute_action.suggested_key.default` in `manifest.json` to your preferred key combination, save the file, and click the reload icon on **Yastrub** in your browser's extensions page.
+>
+> <img width="214" height="118" alt="Screenshot 2026-12-14 3 59 48 PM" src="https://github.com/user-attachments/assets/0545d51c-42bf-4881-bf83-ddfe782de14c" />
 
 
 ---
@@ -47,16 +46,16 @@ Because this is a local Manifest V3 extension, you can load it directly into Chr
 
 | File | Purpose |
 | :--- | :--- |
-| `manifest.json` | Declares Manifest V3 metadata (`v1.0.0`), `storage` permission, popup action, `icon.png` reference, and `Alt+S` command shortcut[cite: 1]. |
-| `popup.html` | Defines the popup layout, engine selector (`#engineSelect`), search form (`#searchForm`), and query input (`#queryInput`)[cite: 4]. |
-| `popup.css` | Provides the `340px` dark monospace styling, focus highlights, hover states, and `.sr-only` accessibility styles[cite: 3]. |
-| `popup.js` | Manages search engine definitions, engine persistence, placeholder updates, query encoding, and opening new search tabs[cite: 2]. |
-| `icon.png` | Referenced `128x128` extension icon in `manifest.json` (ensure this asset is added to the repository)[cite: 1]. |
+| `manifest.json` | Declares Manifest V3 metadata (`v1.0.0`), `storage` permission, popup action, `icon.png` reference, and `Alt+S` command shortcut. |
+| `popup.html` | Defines the popup layout, engine selector (`#engineSelect`), search form (`#searchForm`), and query input (`#queryInput`). |
+| `popup.css` | Provides the `340px` dark monospace styling, focus highlights, hover states, and `.sr-only` accessibility styles. |
+| `popup.js` | Manages search engine definitions, engine persistence, placeholder updates, query encoding, and opening new search tabs. |
+| `icon.png` | Referenced `128x128` extension icon in `manifest.json` (ensure this asset is added to the repository). |
 
 ---
 
 ## Technical & Privacy Notes
 
-* **No Backend or Tracking**: All logic runs locally in the popup; search queries are sent directly to the selected search engine's search URL[cite: 2, 4].
-* **Empty Query Guard**: Blank or whitespace-only queries are ignored on form submission[cite: 2].
-* **Adding or Modifying Search Engines**: Edit the `ENGINES` map in `popup.js` to add new search URLs or change the `DEFAULT_ENGINE` (`google`)[cite: 2].
+* **No Backend or Tracking**: All logic runs locally in the popup; search queries are sent directly to the selected search engine's search URL.
+* **Empty Query Guard**: Blank or whitespace-only queries are ignored on form submission.
+* **Adding or Modifying Search Engines**: Edit the `ENGINES` map in `popup.js` to add new search URLs or change the `DEFAULT_ENGINE` (`google`).

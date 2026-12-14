@@ -45,7 +45,7 @@ Yastrub is a lightweight Manifest V3 browser extension that lets you search acro
 
 | File | Purpose |
 | :--- | :--- |
-| `manifest.json` | Declares Manifest V3 metadata (`v1.0.0`), `storage` permission, popup action, `icon.png` reference, and `Alt+S` command shortcut. |
+| `manifest.json` | Declares Manifest V3 metadata (`v0.1.0`), `storage` permission, popup action, `icon.png` reference, and `Alt+S` command shortcut. |
 | `popup.html` | Defines the popup layout, engine selector (`#engineSelect`), search form (`#searchForm`), and query input (`#queryInput`). |
 | `popup.css` | Provides the `340px` dark monospace styling, focus highlights, hover states, and `.sr-only` accessibility styles. |
 | `popup.js` | Manages search engine definitions, engine persistence, placeholder updates, query encoding, and opening new search tabs. |

@@ -5,8 +5,9 @@
     google:     { name: 'Google',     url: 'https://www.google.com/search?q=' },
     duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=' },
     brave:      { name: 'Brave',      url: 'https://search.brave.com/search?q=' },
-    bing:       { name: 'Bing',       url: 'https://www.bing.com/search?q=' }
-  };
+    bing:       { name: 'Bing',       url: 'https://www.bing.com/search?q=' },
+    ecosia:     { name: 'Ecosia',     url: 'https://www.ecosia.org/search?q=' },
+    
 
   var STORAGE_KEY = 'yastrub.selectedEngine';
   var DEFAULT_ENGINE = 'google';
@@ -15,6 +16,7 @@
   var formEl = document.getElementById('searchForm');
   var inputEl = document.getElementById('queryInput');
 
+  selectEl.innerHTML = '';
   Object.keys(ENGINES).forEach(function (key) {
     var opt = document.createElement('option');
     opt.value = key;
@@ -28,27 +30,34 @@
   }
 
   function saveEngine(engineKey) {
+    var validKey = ENGINES[engineKey] ? engineKey : DEFAULT_ENGINE;
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.set({ [STORAGE_KEY]: engineKey });
-    } else {
-      try { localStorage.setItem(STORAGE_KEY, engineKey); } catch (e) {}
+      try {
+        chrome.storage.local.set({ [STORAGE_KEY]: validKey });
+        return;
+      } catch (e) {}
     }
+    try {
+      localStorage.setItem(STORAGE_KEY, validKey);
+    } catch (e) {}
   }
 
   function loadEngine(callback) {
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.get([STORAGE_KEY], function (res) {
-        var saved = res && res[STORAGE_KEY];
-        callback(ENGINES[saved] ? saved : DEFAULT_ENGINE);
-      });
-    } else {
-      var fallback = DEFAULT_ENGINE;
       try {
-        var ls = localStorage.getItem(STORAGE_KEY);
-        if (ENGINES[ls]) fallback = ls;
+        chrome.storage.local.get([STORAGE_KEY], function (res) {
+          var saved = !chrome.runtime.lastError && res && res[STORAGE_KEY];
+          callback(ENGINES[saved] ? saved : DEFAULT_ENGINE);
+        });
+        return;
       } catch (e) {}
-      callback(fallback);
     }
+    var fallback = DEFAULT_ENGINE;
+    try {
+      var ls = localStorage.getItem(STORAGE_KEY);
+      if (ENGINES[ls]) fallback = ls;
+    } catch (e) {}
+    callback(fallback);
   }
 
   selectEl.addEventListener('change', function () {
@@ -66,10 +75,12 @@
     var targetUrl = engine.url + encodeURIComponent(query);
 
     if (typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.create) {
-      chrome.tabs.create({ url: targetUrl });
-    } else {
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      try {
+        chrome.tabs.create({ url: targetUrl });
+        return;
+      } catch (err) {}
     }
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
   });
 
   loadEngine(function (engineKey) {

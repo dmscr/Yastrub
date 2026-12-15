@@ -9,7 +9,7 @@
 ![Size](https://img.shields.io/badge/Size-Tiny-lightgrey)
 
 
-Yastrub is a lightweight Manifest V3 browser extension that lets you search across **Google**, **DuckDuckGo**, **Brave**, or **Bing** from a clean, keyboard-friendly popup search bar.
+Yastrub is a lightweight Manifest V3 browser extension that lets you search across **Google**, **DuckDuckGo**, **Brave**, **Bing**, **Ecosia**, **Startpage**, or **Mojeek** from a clean, keyboard-friendly popup search bar.
 
 ---
 

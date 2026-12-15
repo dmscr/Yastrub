@@ -8,6 +8,7 @@
     bing:       { name: 'Bing',       url: 'https://www.bing.com/search?q=' },
     ecosia:     { name: 'Ecosia',     url: 'https://www.ecosia.org/search?q=' },
     startpage:  { name: 'Startpage',  url: 'https://www.startpage.com/sp/search?q=' },
+    mojeek:     { name: 'Mojeek',     url: 'https://www.mojeek.com/search?q=' }
   };
 
   var STORAGE_KEY = 'yastrub.selectedEngine';

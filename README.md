@@ -15,7 +15,7 @@ Yastrub is a lightweight Manifest V3 browser extension that lets you search acro
 
 ## Features
 
-* **Multi-Engine Switching**: Quickly switch between **Google**, **DuckDuckGo**, **Brave**, and **Bing** directly inside the popup, with dynamic input placeholder updates (`Search <Engine>...`).
+* **Multi-Engine Switching**: Quickly switch between **Google**, **DuckDuckGo**, **Brave**, **Bing**, **Ecosia**, **Startpage**, or **Mojeek** directly inside the popup, with dynamic input placeholder updates (`Search <Engine>...`).
 * **Persistent Engine Selection**: Automatically saves your chosen search engine under `yastrub.selectedEngine` using `chrome.storage.local` (with a `localStorage` fallback when opened outside an extension context).
 * **Keyboard-First Workflow**:
   * **Default Shortcut**: Press `Alt+S` to open the Yastrub popup (`_execute_action`).
